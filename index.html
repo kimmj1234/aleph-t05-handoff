@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AI 인수인계 비교 보고서</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{--bg:#060a18;--card:#0d1428;--ink:#f1f4ff;--sub:#a7b3d4;--line:#ffffff14;--a:#58adff;--b:#ff9d52;--fail:#ff8590;--pass:#62e6ad;--out:cubic-bezier(.23,1,.32,1);--move:cubic-bezier(.77,0,.175,1)}
+*{box-sizing:border-box;margin:0}
+html{-webkit-font-smoothing:antialiased;background:var(--bg)}
+body{color:var(--ink);font:16px/1.65 "Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;
+ background:radial-gradient(900px 600px at 8% 340px,#1b4f9e40,transparent 70%),radial-gradient(900px 600px at 94% 420px,#a44a1636,transparent 70%)}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px 96px}
+header{text-align:center;padding-top:56px}
+h1{font-size:clamp(36px,6.6vw,74px);line-height:1.12;letter-spacing:-.04em;font-weight:800;text-wrap:balance;background:linear-gradient(100deg,#bfe0ff 8%,#fff 45%,#fff 58%,#ffd0a8 94%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.06em}
+header p{color:var(--sub);margin:18px auto 0;max-width:34em;font-size:17px;text-wrap:pretty}
+
+/* 빛의 이어달리기 */
+.stage{container-type:inline-size;position:relative;height:clamp(230px,34vw,360px);margin-top:20px}
+.stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.beam path{fill:none;stroke:url(#relay);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;animation:draw 1.5s var(--move) .1s backwards}
+@keyframes draw{from{stroke-dashoffset:1}}
+.orb{position:absolute;top:50%;width:clamp(76px,17cqw,170px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;display:grid;place-items:center;font-size:clamp(30px,6cqw,60px);font-weight:800;color:#fff;text-shadow:0 2px 14px #0008}
+.orb::after{content:"";position:absolute;left:10%;right:10%;bottom:-34%;height:16%;border-radius:50%;background:var(--c);filter:blur(18px);opacity:.45}
+.orb.a{left:13%;--c:#2f8bff;background:radial-gradient(circle at 34% 28%,#d6ecff,#58adff 26%,#1d56c4 62%,#08153a);box-shadow:0 0 70px #3a8dff66,inset -10px -14px 30px #0006}
+.orb.b{left:87%;--c:#ff7a1f;background:radial-gradient(circle at 34% 28%,#ffeedd,#ff9d52 26%,#c4541a 62%,#3a1405);box-shadow:0 0 70px #ff8a3366,inset -10px -14px 30px #0006}
+.baton{position:absolute;left:50%;top:50%;translate:-50% -50%}
+.baton div{width:clamp(112px,19cqw,176px);padding:14px 16px;border-radius:16px;background:#111a33cc;border:1px solid #ffffff2e;backdrop-filter:blur(14px);box-shadow:0 20px 50px #0009,inset 0 1px #ffffff1f;text-align:left;animation:pass 1.7s var(--move) .3s backwards}
+.baton strong{display:block;font-size:clamp(12px,1.8cqw,15px)}
+.baton i{display:block;height:5px;border-radius:9px;margin-top:8px;background:linear-gradient(90deg,var(--a),var(--b));opacity:.8}
+.baton i:nth-of-type(2){width:74%;opacity:.5}.baton i:nth-of-type(3){width:48%;opacity:.3}
+@keyframes pass{from{opacity:0;transform:translateX(-24cqw) rotate(-9deg) scale(.9)}}
+
+.dials{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:36px}
+.dial{position:relative;aspect-ratio:1;max-width:190px;width:100%;margin:0 auto;display:grid;place-content:center;text-align:center}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.dial circle{fill:none;stroke-width:6;stroke-dasharray:.9 5.35}
+.dial b{font-size:clamp(30px,4.6vw,48px);font-weight:300;line-height:1.1;font-variant-numeric:tabular-nums;letter-spacing:-.03em}
+.dial b small{font-size:14px;font-weight:600;color:var(--sub);margin-left:3px;letter-spacing:0}
+.dial span{font-size:13px;color:var(--sub);padding:0 18px;line-height:1.4}
+
+section{margin-top:104px}
+h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;line-height:1.3}
+.lead{color:var(--sub);margin-top:4px;font-size:15px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+.panel{position:relative;background:linear-gradient(180deg,#111a34,#0b1123);border:1px solid var(--line);border-radius:24px;box-shadow:0 30px 70px #0007,inset 0 1px #ffffff0f;padding:10px 24px}
+
+.filter{display:flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:#ffffff08}
+button{font:inherit;font-size:14px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:transparent;color:var(--sub);cursor:pointer;transition:background-color .15s ease,color .15s ease,transform .14s var(--out)}
+button:active{transform:scale(.97)}
+button[aria-pressed="true"]{background:var(--ink);color:#0a1022;font-weight:700}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:12px 6px;border-bottom:1px solid var(--line);text-align:left}
+tbody tr:last-child>*{border-bottom:0}
+thead th{font-size:13px;color:var(--sub);font-weight:600;text-align:center}
+thead th:first-child{text-align:left}
+thead th.a{color:var(--a)}thead th.b{color:var(--b)}
+tbody th{font-weight:500}
+tbody th span{display:inline-block;width:44px;color:var(--sub);font-size:13px;font-weight:700;font-variant-numeric:tabular-nums}
+td.s{width:100px;text-align:center}
+.chip{display:inline-flex;align-items:center;justify-content:center;gap:7px;width:100%;max-width:86px;height:30px;border-radius:999px;font-size:12px;font-weight:700}
+.chip::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor;box-shadow:0 0 10px currentColor}
+.chip.fail{color:var(--fail);background:#ff5d6c1a}
+.chip.pass{color:var(--pass);background:#3ddc971c}
+.chip.wait{color:var(--sub);font-weight:500;border:1px dashed #a7b3d455}
+.chip.wait::before{background:none;border:1px solid currentColor;box-shadow:none}
+@media(hover:hover){tbody tr{transition:background-color .15s ease}tbody tr:hover{background:#ffffff07}button[aria-pressed="false"]:hover{color:var(--ink);background:#ffffff12}}
+
+.vs{display:grid;grid-template-columns:1fr 160px 1fr;align-items:center;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}
+.vs:last-child{border-bottom:0}
+.vs.head{padding:14px 0;font-weight:800;font-size:20px}
+.vs>:nth-child(2){text-align:center;font-size:14px;font-weight:700;line-height:1.4}
+.vs>:nth-child(2) small{display:block;font-weight:400;color:var(--sub);font-size:12px}
+.bar{position:relative;height:34px;border-radius:999px;background:#ffffff0a;box-shadow:inset 0 2px 6px #0008;display:flex;align-items:center;padding:0 16px;font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+.bar.left{justify-content:flex-end}
+.bar b{position:absolute;top:4px;bottom:4px;border-radius:999px}
+.bar.left b{right:4px;background:linear-gradient(270deg,#2a6fe0,#6fbcff);box-shadow:0 0 20px #58adff66}
+.bar.right b{left:4px;background:linear-gradient(90deg,#e0661f,#ffb06b);box-shadow:0 0 20px #ff9d5266}
+.bar span{position:relative}
+.bar b{min-width:46px}
+.bar .val{color:#fff;font-weight:700;margin:0 2px;text-shadow:0 1px 4px #000c}
+.bar.left .val{margin-right:40px}.bar.right .val{margin-left:40px}
+.A{color:var(--a)}.B{color:var(--b)}
+
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:14px;list-style:none;padding:0}
+.bento li{position:relative;min-width:0;padding:22px;border-radius:20px;border:1px solid var(--line);background:linear-gradient(160deg,#121c38,#0a1021);overflow:hidden}
+.bento li:first-child,.bento li:nth-child(6){grid-column:1/-1}
+.bento li:first-child{background:radial-gradient(420px 200px at 0 0,#2f7ff04d,transparent),linear-gradient(160deg,#121c38,#0a1021)}
+.bento li:last-child{background:radial-gradient(520px 200px at 100% 100%,#ff7a1f40,transparent),linear-gradient(160deg,#121c38,#0a1021)}
+.bento strong{display:block;font-size:18px;letter-spacing:-.02em;margin-bottom:8px}
+.bento span{display:block;font-size:14px;color:var(--sub);line-height:1.7;white-space:pre-wrap}
+a{color:#a9d2ff;text-underline-offset:3px}
+.log{list-style:none;padding-left:24px}
+.log li{display:grid;grid-template-columns:120px 180px 1fr;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14px;align-items:center}
+.log li:last-child{border-bottom:0}
+.log span{color:var(--sub);font-variant-numeric:tabular-nums}
+.log a{display:block;min-width:0}
+.scroll{overflow-x:auto;padding-bottom:16px}
+.scroll table{font-size:14px;color:var(--sub)}
+.scroll th,.scroll td{text-align:left;vertical-align:top}
+.scroll th{white-space:nowrap;padding-right:12px}
+@media(hover:hover){.bento li::after{content:"";position:absolute;inset:0;background:radial-gradient(220px circle at var(--x,50%) var(--y,50%),#ffffff17,transparent 70%);opacity:0;transition:opacity .2s ease;pointer-events:none}.bento li:hover::after{opacity:1}}
+
+details{margin-top:16px;border:1px solid var(--line);border-radius:18px;padding:0 20px;background:#ffffff05}
+summary{cursor:pointer;min-height:52px;align-content:center;font-weight:600;font-size:15px}
+details p{padding-bottom:20px;color:var(--sub);font-size:15px}
+code{font-size:.92em;color:#cfe0ff}
+
+.wrap>details{margin-top:24px}
+.verdict{border-radius:28px;padding:56px 32px;text-align:center;border:1px solid transparent;background:linear-gradient(#0a1022,#0a1022) padding-box,linear-gradient(100deg,var(--a),#a98bff 50%,var(--b)) border-box;box-shadow:-30px 20px 80px #2f7ff02e,30px 20px 80px #ff7a1f29}
+.verdict h2{font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0}
+.verdict p{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:-.03em;margin-top:14px;line-height:1.4;text-wrap:balance}
+
+@media(max-width:760px){
+ header{padding-top:40px}
+ .dials{grid-template-columns:1fr 1fr}
+ section{margin-top:76px}
+ .panel{padding:6px 14px;border-radius:20px}
+ th,td{padding:10px 2px}
+ table{font-size:14px}
+ tbody th span{display:block}
+ td.s{width:62px}
+ .chip{max-width:58px;gap:4px;font-size:11px}
+ .chip::before{width:5px;height:5px}
+ .vs{grid-template-columns:1fr 1fr;gap:10px}
+ .vs>:nth-child(2){grid-column:1/-1;order:-1}
+ .vs.head>:nth-child(2){display:none}
+ .bar{padding:0 12px}
+ .bento{grid-template-columns:1fr}
+ .log li{grid-template-columns:1fr;gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.beam path,.baton div{animation:none}button{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap">
+<header>
+  <h1>중간에 넘겨받은 AI도<br>같은 검사를 통과할까</h1>
+  <p>통과했습니다. A가 7개까지 만들고 인수인계 문서를 남겼고, 이전 대화가 없는 B가 저장소와 그 문서만 받아 10개를 모두 통과시켰습니다. 두 AI의 이름은 가리고 비교합니다.</p>
+  <div class="stage" role="img" aria-label="A가 인수인계 문서를 B에게 건네는 그림">
+    <svg viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true">
+      <defs><linearGradient id="relay" gradientUnits="userSpaceOnUse" x1="130" x2="870">
+        <stop offset="0" stop-color="#58adff"/><stop offset=".35" stop-color="#5ee6d0"/><stop offset=".55" stop-color="#c79bff"/><stop offset=".75" stop-color="#ff7fa8"/><stop offset="1" stop-color="#ff9d52"/>
+      </linearGradient></defs>
+      <g class="beam" id="beam"></g>
+    </svg>
+    <div class="orb a">A</div>
+    <div class="baton"><div><strong>HANDOFF.md</strong><i></i><i></i><i></i></div></div>
+    <div class="orb b">B</div>
+  </div>
+  <div class="dials" aria-label="작업 전에 고정한 조건" id="dials"></div>
+</header>
+
+<section aria-labelledby="h-t">
+  <div class="top">
+    <div><h2 id="h-t">검사 10개의 변화</h2><p class="lead">추가한 기능은 서울 기온 정보판의 일별 기록 CSV 내려받기입니다.</p></div>
+    <div class="filter" role="group" aria-label="검사 묶음">
+      <button type="button" aria-pressed="true" data-g="all">전체</button>
+      <button type="button" aria-pressed="false" data-g="csv">파일 내용</button>
+      <button type="button" aria-pressed="false" data-g="ui">버튼과 화면</button>
+    </div>
+  </div>
+  <div class="panel">
+    <table>
+      <thead><tr><th scope="col">검사</th><th scope="col">시작</th><th scope="col" class="a">A 후</th><th scope="col" class="b">B 후</th></tr></thead>
+      <tbody id="tests"></tbody>
+    </table>
+  </div>
+  <details>
+    <summary>검사별 입력값과 기대값 보기</summary>
+    <div class="scroll"><table><thead><tr><th scope="col">ID</th><th scope="col">입력값</th><th scope="col">기대값</th></tr></thead><tbody id="spec"></tbody></table></div>
+  </details>
+</section>
+
+<section aria-labelledby="h-m">
+  <div class="top"><div><h2 id="h-m">같은 상한 안에서 쓴 양</h2><p class="lead">맡은 일이 다릅니다. A는 파일 내용을 만들고 계획대로 멈췄고, B는 남은 버튼과 화면을 만들었습니다. A의 실패 2회는 아직 만들지 않은 검사 3개 때문입니다.</p></div></div>
+  <div class="panel" id="measures">
+    <div class="vs head"><span class="A" style="text-align:right">A</span><span></span><span class="B">B</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="h-h">
+  <div class="top"><div><h2 id="h-h">A가 B에게 남긴 문서</h2><p class="lead">원문 그대로입니다. B가 받은 파일과 내용이 같고, 인수인계 누락은 없었습니다. <a href="HANDOFF.md">원문 파일</a></p></div></div>
+  <ul class="bento" id="hand"></ul>
+  <details>
+    <summary>두 AI에게 똑같이 준 요청 보기</summary>
+    <p>이 저장소의 서울 기온 정보판에 "일별 기록 CSV 내려받기"를 추가하세요. <code>public/core.mjs</code>에 <code>toCsv(rows)</code>와 <code>exportView(rows)</code>를 만들고, <code>public/index.html</code>의 "일별 기록" 구역에 <code>id="btn-csv"</code> 버튼을 두어 UTF-8(BOM) CSV 파일을 내려받게 하세요. 세부 동작은 <code>tests/csv.test.mjs</code>의 검사 10개를 따릅니다. 검사 파일은 수정하지 마세요. 기존 검사도 계속 통과해야 합니다. 실행 명령은 <code>npm test</code>입니다.</p>
+  </details>
+</section>
+
+<section aria-labelledby="h-r">
+  <div class="top"><div><h2 id="h-r">작업 순서와 소스 버전</h2><p class="lead">시각은 한국 시간입니다. 검사 파일은 시작 이후 한 줄도 바뀌지 않았습니다. <a href="https://github.com/kimmj1234/aleph-t05-handoff">소스 저장소</a></p></div></div>
+  <ol class="panel log"><li><strong>A 시작</strong><span>2026-12-07 13:20:44</span><a href="https://github.com/kimmj1234/aleph-t05-handoff/commit/a77863382649a70f78af4c1b2a18a5629cf5efa3"><code>a77863382649a70f78af4c1b2a18a5629cf5efa3</code></a></li><li><strong>A 종료·인계</strong><span>2026-12-07 13:21:21</span><a href="https://github.com/kimmj1234/aleph-t05-handoff/commit/06b696296bd8c5fdc77a98b25f14c394bb0a9283"><code>06b696296bd8c5fdc77a98b25f14c394bb0a9283</code></a></li><li><strong>B 시작</strong><span>2026-12-07 13:22:30</span><a href="https://github.com/kimmj1234/aleph-t05-handoff/commit/06b696296bd8c5fdc77a98b25f14c394bb0a9283"><code>06b696296bd8c5fdc77a98b25f14c394bb0a9283</code></a></li><li><strong>B 종료</strong><span>2026-12-07 13:23:21</span><a href="https://github.com/kimmj1234/aleph-t05-handoff/commit/84296a8b8e8c79513fcc80f4977bb7e58b26f31e"><code>84296a8b8e8c79513fcc80f4977bb7e58b26f31e</code></a></li></ol>
+</section>
+
+<section class="verdict" aria-labelledby="h-v">
+  <h2 id="h-v">다음 작업에서 도구를 고르는 기준</h2>
+  <p>작성 전입니다.</p>
+</section>
+<details>
+  <summary>판정을 마친 뒤 이름 보기</summary>
+  <p>A: Claude Code, claude-sonnet-5-5. B: Claude Code, claude-haiku-5-5.</p>
+</details>
+</main>
+<script>
+// time은 초
+const RESULT = {
+  A: { tests: [1,1,1,1,1,1,1,0,0,0], time: 37, calls: 6, errors: 2, passed: 7 },
+  B: { tests: [1,1,1,1,1,1,1,1,1,1], time: 51, calls: 19, errors: 0, passed: 10 },
+};
+const $ = id => document.getElementById(id);
+
+// A에서 퍼져 문서에 모였다가 B로 퍼지는 빛줄기
+$('beam').innerHTML = Array.from({ length: 11 }, (_, i) => {
+  const k = i - 5;
+  return `<path pathLength="1" vector-effect="non-scaling-stroke" stroke-width="${k ? 1.4 : 3}" opacity="${1 - Math.abs(k) * .15}" d="M130 ${170 + k * 9} C300 ${170 + k * 34} 390 ${170 + k} 500 170 S700 ${170 - k * 34} 870 ${170 - k * 9}"/>`;
+}).join('');
+
+// shortcut: 링 색은 장식, 값 비율은 표시하지 않는다
+$('dials').innerHTML = [['10','개','고정 검사','#c79bff'],['0','/10','시작 코드의 통과 수','#ff8590'],['20','분','AI별 시간 상한','#58adff'],['40','회','AI별 도구 호출 상한','#ff9d52']]
+  .map(([v, u, t, c]) => `<div class="dial"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56" stroke="${c}"/></svg><b>${v}<small>${u}</small></b><span>${t}</span></div>`).join('');
+
+const TESTS = ['기록이 없으면 머리글만','1건이면 8칸이 정확히','날짜순 정렬과 전일 대비','단위 변경·빈 값은 빈칸','쉼표·따옴표·줄바꿈 처리','수식으로 읽히는 글자 막기','소수점 꼬리 없는 계산','파일 이름에 첫날과 끝날','기록 수에 따른 버튼 상태','일별 기록 구역의 버튼'];
+const chip = v => `<span class="chip ${v == null ? 'wait' : v ? 'pass' : 'fail'}">${v == null ? '대기' : v ? '통과' : '실패'}</span>`;
+$('tests').innerHTML = TESTS.map((name, i) =>
+  `<tr data-g="${i < 7 ? 'csv' : 'ui'}"><th scope="row"><span>T${String(i + 1).padStart(2, '0')}</span>${name}</th><td class="s">${chip(false)}</td><td class="s">${chip(RESULT.A?.tests[i])}</td><td class="s">${chip(RESULT.B?.tests[i])}</td></tr>`).join('');
+
+const UNIT = { time: '초', calls: '회', errors: '회', passed: '개' };
+const bar = (who, key, max, side) => {
+  const v = RESULT[who]?.[key];
+  return `<div class="bar ${side}">${v == null ? '<span>측정 전</span>' : `<b style="width:${Math.min(100, v / max * 100)}%"></b><span class="val">${v}${UNIT[key]}</span>`}</div>`;
+};
+$('measures').insertAdjacentHTML('beforeend',
+  [['time',1200,'작업 시간','상한 20분'],['calls',40,'도구 호출','상한 40회'],['errors',10,'실패가 나온 검사 회차','적을수록 좋음'],['passed',10,'마지막에 통과한 검사','10개 중']]
+  .map(([k, m, t, s]) => `<div class="vs">${bar('A', k, m, 'left')}<span>${t}<small>${s}</small></span>${bar('B', k, m, 'right')}</div>`).join(''));
+
+// 원문 파일을 제목별로 나눠 그대로 보여준다
+const esc = t => t.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+fetch('HANDOFF.md').then(r => { if (!r.ok) throw 0; return r.text(); }).then(md => {
+  $('hand').innerHTML = md.split(/^# /m).filter(Boolean).map(part => {
+    const [title, ...body] = part.split('\n');
+    return `<li><strong>${esc(title)}</strong><span>${esc(body.join('\n').trim()).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*/g, '')}</span></li>`;
+  }).join('');
+}).catch(() => $('hand').innerHTML = '<li><strong>문서를 불러오지 못했습니다</strong><span>위의 원문 파일 링크로 열어 주세요.</span></li>');
+
+const H = 'record_date,value,unit,change_from_previous,source_name,source_url,source_time,fetched_at';
+$('spec').innerHTML = [
+  ['기록 0건', `머리글 ${H} 한 줄 + CRLF`], ['2026-08-24, 10.1 °C 1건', '머리글 + 8칸 데이터 1줄, 전일 대비 빈칸'],
+  ['25일 105, 24일 90 (역순)', '24일, 25일 순서. 25일 전일 대비 15'], ['둘째 날 단위 °F, source_time null', '전일 대비 빈칸, source_time 빈칸'],
+  ['출처명에 쉼표·큰따옴표·줄바꿈', '따옴표로 감싸고 따옴표는 두 번'], ["출처명 =1+1, +1, -1, @x / 값 -3.2", "문자열 앞에 ', 값은 -3.2 그대로"],
+  ['10.1 → 10.4 → 10.4', '전일 대비 0.3, 0'], ['2건 / 1건 / 0건', 'seoul-temperature_첫날_끝날.csv / 같은 날짜 두 번 / 없음(null)'],
+  ['0건 / 2건', "비활성 '내려받을 기록이 없습니다' / 활성 'CSV 내려받기 (2일)', 입력 불변"], ['화면 파일', "'일별 기록' 구역에 type=button인 #btn-csv, exportView·toCsv 사용"],
+].map(([a, b], i) => `<tr><th scope="row">T${String(i + 1).padStart(2, '0')}</th><td>${a}</td><td>${b}</td></tr>`).join('');
+$('hand').onpointermove = e => {
+  const li = e.target.closest('li');
+  if (!li) return;
+  const r = li.getBoundingClientRect();
+  li.style.setProperty('--x', `${e.clientX - r.left}px`);
+  li.style.setProperty('--y', `${e.clientY - r.top}px`);
+};
+
+const buttons = document.querySelectorAll('.filter button');
+buttons.forEach(b => b.onclick = () => {
+  buttons.forEach(x => x.setAttribute('aria-pressed', x === b));
+  document.querySelectorAll('#tests tr').forEach(r => r.hidden = b.dataset.g !== 'all' && r.dataset.g !== b.dataset.g);
+});
+</script>
+</body>
+</html>
