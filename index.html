@@ -111,6 +111,9 @@ details p{padding-bottom:20px;color:var(--sub);font-size:15px}
 code{font-size:.92em;color:#cfe0ff}
 
 .wrap>details{margin-top:24px}
+.verdict dl{margin:32px auto 0;max-width:640px;text-align:left;border-top:1px solid var(--line)}
+.verdict dl div{display:grid;grid-template-columns:130px 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.verdict dt{color:var(--sub)}
 .verdict{border-radius:28px;padding:56px 32px;text-align:center;border:1px solid transparent;background:linear-gradient(#0a1022,#0a1022) padding-box,linear-gradient(100deg,var(--a),#a98bff 50%,var(--b)) border-box;box-shadow:-30px 20px 80px #2f7ff02e,30px 20px 80px #ff7a1f29}
 .verdict h2{font-size:15px;font-weight:600;color:var(--sub);letter-spacing:0}
 .verdict p{font-size:clamp(22px,3.4vw,34px);font-weight:700;letter-spacing:-.03em;margin-top:14px;line-height:1.4;text-wrap:balance}
@@ -132,6 +135,8 @@ code{font-size:.92em;color:#cfe0ff}
  .bar{padding:0 12px}
  .bento{grid-template-columns:1fr}
  .log li{grid-template-columns:1fr;gap:2px}
+ .verdict{padding:40px 20px}
+ .verdict dl div{grid-template-columns:1fr;gap:2px}
 }
 @media(prefers-reduced-motion:reduce){.beam path,.baton div{animation:none}button{transition:none}}
 </style>
@@ -199,7 +204,12 @@ code{font-size:.92em;color:#cfe0ff}
 
 <section class="verdict" aria-labelledby="h-v">
   <h2 id="h-v">다음 작업에서 도구를 고르는 기준</h2>
-  <p>작성 전입니다.</p>
+  <p>남은 일이 인수인계 문서에 구체적으로 적혀 있으면 가벼운 모델에 맡기되, 검사 통과와 별도로 화면 동작을 직접 눌러 확인한다.</p>
+  <dl>
+    <div><dt>AI에게 맡긴 일</dt><dd>검사 10개 작성, A·B 구현, 과정 기록 입력, 비교 보고서 제작</dd></div>
+    <div><dt>직접 판단한 일</dt><dd>공개 업로드·배포·과정 기록을 허락했고, 보고서 디자인의 완성도를 직접 판정했다</dd></div>
+    <div><dt>따르지 않은 제안</dt><dd>처음 나온 밝은 보고서 시안을 그대로 쓰지 않고 다시 디자인하게 했다</dd></div>
+  </dl>
 </section>
 <details>
   <summary>판정을 마친 뒤 이름 보기</summary>
