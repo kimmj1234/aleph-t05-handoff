@@ -55,6 +55,7 @@ code { font:500 .84em/1 ui-monospace,SFMono-Regular,Menlo,monospace; background:
 .btn.accent { background:var(--accent); border-color:var(--accent); }
 .btn.quiet { background:transparent; color:var(--ink-2); border-color:var(--line-strong); min-height:40px; padding:0 14px; font-weight:500; }
 .btn[hidden] { display:none; }
+.btn:disabled, .btn:disabled:hover, .btn:disabled:active { opacity:.45; cursor:not-allowed; transform:none; }
 @media (hover:hover) and (pointer:fine){
   .btn:hover { transform:translateY(-1px); background:#1e2d45; }
   .btn.secondary:hover { background:#fff; border-color:var(--ink); }
@@ -250,6 +251,7 @@ footer { max-width:1120px; margin:0 auto; padding:0 20px 48px; color:var(--mute)
   <section id="daily" class="block" aria-labelledby="h-daily">
     <div class="block-head"><h2 id="h-daily">일별 기록</h2><p>매일 자동 조회한 실제 값입니다. 기준 시간대(Asia/Seoul)의 같은 날짜에는 한 건만 남기고, 날짜가 바뀌면 새 기록이 생깁니다.</p></div>
     <div id="daily-out"></div>
+    <div style="margin-top:14px"><button id="btn-csv" class="btn secondary" type="button">CSV 내려받기</button></div>
   </section>
 
   <section id="replay" class="block" aria-labelledby="h-replay">
@@ -276,7 +278,7 @@ footer { max-width:1120px; margin:0 auto; padding:0 20px 48px; color:var(--mute)
 <footer><span>데이터: Open-Meteo, 서울(37.5665, 126.9780)</span><span>기준 시간대: Asia/Seoul</span><a href="https://github.com/kimmj1234/aleph-t04-seoul-board" rel="noopener">소스 코드</a></footer>
 
 <script type="module">
-import { emptyState, runFixture, compare, ERROR_INFO } from './core.mjs';
+import { emptyState, runFixture, compare, ERROR_INFO, toCsv, exportView } from './core.mjs';
 
 const $ = (id) => document.getElementById(id);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
@@ -375,6 +377,9 @@ liveFetch();
 /* ---------- ② 일별 기록 ---------- */
 function renderDaily() {
   const rows = saved.daily_readings || [];
+  const view = exportView(rows);
+  $('btn-csv').disabled = view.disabled;
+  $('btn-csv').textContent = view.label;
   if (!rows.length) { $('daily-out').innerHTML = '<div class="card empty"><b>아직 저장된 기록이 없어요</b>다음 자동 조회(매일 오전 1시 10분, 오후 1시 10분 KST) 뒤에 표시됩니다.</div>'; return; }
   const st = saved.status;
   const vals = rows.map((r) => r.normalized_value);
@@ -391,6 +396,17 @@ function renderDaily() {
     <div class="card tbl-wrap enter" style="--i:1"><table>${t}</tbody></table><p class="note">전일 대비 = 해당 날짜 저장값 − 직전 날짜 저장값. 화면은 저장된 두 값에서 직접 계산합니다.</p></div></div>`;
 }
 renderDaily();
+$('btn-csv').onclick = () => {
+  const rows = saved.daily_readings || [];
+  const view = exportView(rows);
+  if (view.disabled) return;
+  const url = URL.createObjectURL(new Blob(['﻿' + toCsv(rows)], { type: 'text/csv;charset=utf-8' }));
+  const a = Object.assign(document.createElement('a'), { href: url, download: view.filename });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
 
 /* ---------- ③ 합성 재생 ---------- */
 const NAMES = ['normal-d1-a', 'normal-d1-b', 'normal-d2', 'timeout', 'auth-401', 'rate-429', 'offline', 'schema-break', 'recover-d2'];

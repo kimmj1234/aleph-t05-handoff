@@ -120,6 +120,13 @@ export function toCsv(rows) {
   return [head, ...body].map((line) => `${line.map(csvCell).join(',')}\r\n`).join('');
 }
 
+// CSV 버튼 상태와 파일 이름. 입력 배열은 바꾸지 않는다.
+export function exportView(rows) {
+  if (!rows.length) return { disabled: true, label: '내려받을 기록이 없습니다', filename: null };
+  const dates = rows.map((r) => r.record_date).sort();
+  return { disabled: false, label: `CSV 내려받기 (${rows.length}일)`, filename: `seoul-temperature_${dates[0]}_${dates[dates.length - 1]}.csv` };
+}
+
 // 실제 소스 조회(서버리스·GitHub Action 공용). 실패는 error_code로 분류해 돌려준다.
 export async function fetchLive(fetchImpl = fetch, now = () => new Date()) {
   const ac = new AbortController();
