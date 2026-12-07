@@ -102,6 +102,24 @@ export const ERROR_INFO = {
   schema_error: { label: '응답 형식 변경', what: '응답은 왔지만 기대한 형식이 아닙니다.', next: '값을 믿지 말고 운영자에게 알려 주세요. 재시도로 해결되지 않을 수 있습니다.' },
 };
 
+// 일별 기록 → CSV 문자열(CRLF). BOM은 파일로 저장하는 화면 쪽에서 붙인다.
+function csvCell(v) {
+  if (v === null || v === undefined) return '';
+  let s = String(v);
+  // 스프레드시트 수식 주입 방지. 숫자(음수)는 그대로 둔다.
+  if (typeof v === 'string' && /^[=+\-@]/.test(s)) s = `'${s}`;
+  return /[",\r\n]/.test(s) ? `"${s.replaceAll('"', '""')}"` : s;
+}
+
+export function toCsv(rows) {
+  const head = ['record_date', 'value', 'unit', 'change_from_previous', 'source_name', 'source_url', 'source_time', 'fetched_at'];
+  const body = [...rows].sort((a, b) => a.record_date.localeCompare(b.record_date)).map((r) => [
+    r.record_date, r.normalized_value, r.unit, compare(rows, r).signed,
+    r.reading.source_name, r.reading.source_url, r.reading.source_time, r.reading.fetched_at,
+  ]);
+  return [head, ...body].map((line) => `${line.map(csvCell).join(',')}\r\n`).join('');
+}
+
 // 실제 소스 조회(서버리스·GitHub Action 공용). 실패는 error_code로 분류해 돌려준다.
 export async function fetchLive(fetchImpl = fetch, now = () => new Date()) {
   const ac = new AbortController();
